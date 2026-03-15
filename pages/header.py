@@ -16,3 +16,11 @@ class Header(BasePage):
     @allure.step("Переходим в Личный кабинет")
     def go_to_account(self):
         self.click(HeaderLocators.ACCOUNT_LINK)
+
+    @allure.step("Текущий URL содержит часть")
+    def url_contains(self, part: str) -> bool:
+        return part in self.current_url()
+
+    @allure.step("Текущий URL заканчивается на")
+    def url_endswith(self, ending: str) -> bool:
+        return self.current_url().rstrip("/").endswith(ending.rstrip("/"))

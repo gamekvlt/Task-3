@@ -18,7 +18,7 @@ class FeedPage(BasePage):
         self.click(FeedLocators.MODAL_CLOSE)
         self.wait_for_invisibility(FeedLocators.MODAL)
 
-    @allure.step("Модалка открыта")
+    @allure.step("Модалка заказа открыта")
     def modal_is_open(self) -> bool:
         return self.is_visible(FeedLocators.MODAL)
 
@@ -30,7 +30,7 @@ class FeedPage(BasePage):
     def total_today(self) -> int:
         return int(self.get_text(FeedLocators.TOTAL_TODAY))
 
-    @allure.step("Получаем список номеров заказов 'В работе'")
+    @allure.step("Номера заказов в разделе 'В работе'")
     def in_work_numbers(self) -> list[str]:
-        items = self.driver.find_elements(*FeedLocators.IN_WORK_ORDERS)
+        items = self.find_elements(FeedLocators.IN_WORK_ORDERS)
         return [i.text.strip() for i in items if i.text.strip()]

@@ -18,3 +18,7 @@ class LoginPage(BasePage):
         self.set_value(LoginPageLocators.EMAIL_INPUT, email)
         self.set_value(LoginPageLocators.PASSWORD_INPUT, password)
         self.click(LoginPageLocators.LOGIN_BUTTON)
+
+    @allure.step("Открыта страница логина")
+    def is_opened(self) -> bool:
+        return "/login" in self.current_url()

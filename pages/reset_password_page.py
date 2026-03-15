@@ -13,6 +13,10 @@ class ResetPasswordPage(BasePage):
     def toggle_password_visibility(self):
         self.click(ResetPasswordLocators.EYE_ICON)
 
-    @allure.step("Проверяем, что поле пароля стало активным (подсвечено)")
+    @allure.step("Поле пароля активно (подсвечено)")
     def password_input_is_active(self) -> bool:
         return self.is_visible(ResetPasswordLocators.ACTIVE_INPUT)
+
+    @allure.step("Открыта страница сброса пароля")
+    def is_opened(self) -> bool:
+        return "/reset-password" in self.current_url()

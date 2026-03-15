@@ -13,3 +13,7 @@ class ForgotPasswordPage(BasePage):
     def submit_email(self, email: str):
         self.set_value(ForgotPasswordLocators.EMAIL_INPUT, email)
         self.click(ForgotPasswordLocators.RECOVER_BUTTON)
+
+    @allure.step("Открыта страница восстановления пароля")
+    def is_opened(self) -> bool:
+        return "/forgot-password" in self.current_url()

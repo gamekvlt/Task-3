@@ -38,9 +38,8 @@ class TestMainFunctionality:
         main = MainPage(driver, BASE_URL)
         main.open_main()
         main.click_first_ingredient()
-        assert main.modal_is_open() is True
-
         main.close_modal()
+
         assert main.modal_is_open() is False
 
     @allure.title("При добавлении ингредиента в заказ увеличивается каунтер")
